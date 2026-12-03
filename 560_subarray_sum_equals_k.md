@@ -113,3 +113,23 @@ class Solution(object):
 ```
 
 ---
+---
+
+## Step 4 修正版（レビュー反映）
+
+```python
+from collections import defaultdict
+
+
+class Solution:
+    def subarraySum(self, nums: list[int], k: int) -> int:
+        num_subarrays = 0
+        prefix_sum_to_frequency = defaultdict(int)
+        prefix_sum_to_frequency[0] = 1
+        current_sum = 0
+        for num in nums:
+            current_sum += num
+            num_subarrays += prefix_sum_to_frequency[current_sum - k]
+            prefix_sum_to_frequency[current_sum] += 1
+        return num_subarrays
+```
