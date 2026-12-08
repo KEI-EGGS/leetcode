@@ -124,3 +124,32 @@ class Solution:
 ```
 
 ---
+---
+
+## Step 4 修正版（レビュー反映）
+
+- `None` の判定は `is not None` で書く（真偽値で見ると `0` や `[]` と区別できない）
+- 「あれば足して進める」を `if l1 is not None:` のブロックにまとめ，値の取得と `next` への移動を 1 か所にした
+- 商と余りは `divmod` で同時に取る
+
+```python
+class Solution:
+    def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+        dummy = ListNode()
+        node = dummy
+        carry = 0
+        while l1 is not None or l2 is not None:
+            digit_sum = carry
+            if l1 is not None:
+                digit_sum += l1.val
+                l1 = l1.next
+            if l2 is not None:
+                digit_sum += l2.val
+                l2 = l2.next
+            carry, digit = divmod(digit_sum, 10)
+            node.next = ListNode(digit)
+            node = node.next
+        if carry == 1:
+            node.next = ListNode(1)
+        return dummy.next
+```
